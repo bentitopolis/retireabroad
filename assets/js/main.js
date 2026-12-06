@@ -10,6 +10,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("global-header")) loadComponent("global-header", "components/header.html");
   if (document.getElementById("global-footer")) loadComponent("global-footer", "components/footer.html");
   if (window.M) M.Sidenav.init(document.querySelectorAll('.sidenav'));
+  // ensure attribution helper runs even on secondary pages that only load main.js
+  if (!window.__rethaireAttributionInitialized && !document.querySelector('script[src*="attribution.js"]')) {
+    const attrScript = document.createElement('script');
+    attrScript.src = 'assets/js/attribution.js';
+    attrScript.defer = true;
+    document.head.appendChild(attrScript);
+  }
 });
 
 // 1. Firebase Configuration and Initialization
