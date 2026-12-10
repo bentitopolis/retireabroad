@@ -131,7 +131,10 @@
       }
     }
 
-    return Object.assign({}, firstTouch || {}, lastTouch || {});
+    if (hasAnyAttrKey(lastTouch)) {
+      return Object.assign({}, lastTouch);
+    }
+    return Object.assign({}, firstTouch || {});
   }
 
   // build google play store url with url-encoded install referrer payload
@@ -243,10 +246,17 @@
       return null;
     }
     var host = (url.hostname || '').toLowerCase();
-    if (host === 'apps.apple.com' || host === 'itunes.apple.com') {
+    if (
+      (host === 'apps.apple.com' || host === 'itunes.apple.com') &&
+      url.pathname.indexOf(APPLE_APP_ID) !== -1
+    ) {
       return { dataLayerEvent: 'click_download_ios', metaEvent: 'ClickDownloadIOS' };
     }
-    if (host === 'play.google.com' && url.pathname.indexOf('/store/apps/details') === 0) {
+    if (
+      host === 'play.google.com' &&
+      url.pathname.indexOf('/store/apps/details') === 0 &&
+      url.searchParams.get('id') === 'info.retireabroad'
+    ) {
       return { dataLayerEvent: 'click_download_android', metaEvent: 'ClickDownloadAndroid' };
     }
     if (host === 'lin.ee' || host === 'line.me' || /\.line\.me$/i.test(host)) {
